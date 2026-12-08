@@ -95,6 +95,7 @@ class Profile(private val ctx: Context, val n: Int) {
         strokesFile.delete()
         Composer.forget(sigFile.path)
         sigAt = System.currentTimeMillis(); sigSource = source
+        PublicFiles.syncSignature(ctx, this) // kopia i Download/Sign/Signature
     }
 
     /** Ritad signatur från ritytan, med dragen så att den kan redigeras igen. */
@@ -106,6 +107,7 @@ class Profile(private val ctx: Context, val n: Int) {
         if (!baseKept) baseFile.delete()
         Composer.forget(sigFile.path)
         sigAt = System.currentTimeMillis(); sigSource = source
+        PublicFiles.syncSignature(ctx, this) // kopia i Download/Sign/Signature
     }
 
     /** Öppnar ritytan för den här signaturen. Finns en signatur öppnas den så att man kan fortsätta eller ändra. */
@@ -136,7 +138,10 @@ class Profile(private val ctx: Context, val n: Int) {
         photoAt = System.currentTimeMillis()
     }
 
-    fun deleteSignature() { sigFile.delete(); strokesFile.delete(); baseFile.delete(); Composer.forget(sigFile.path); sp.edit { remove("sig_at") } }
+    fun deleteSignature() {
+        sigFile.delete(); strokesFile.delete(); baseFile.delete(); Composer.forget(sigFile.path); sp.edit { remove("sig_at") }
+        PublicFiles.syncSignature(ctx, this)
+    }
     fun deletePhoto() { photoFile.delete(); Composer.forget(photoFile.path); sp.edit { remove("photo_at") } }
 
     /** Namnet som visas i listor: "Signatur 1 – Claes Sundman". */

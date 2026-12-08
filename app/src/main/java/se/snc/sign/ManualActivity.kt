@@ -25,6 +25,7 @@ class ManualActivity : BaseActivity() {
         Chapter("⤓", R.string.manual_save_t, R.string.manual_save_b),
         Chapter("▤", R.string.manual_saved_t, R.string.manual_saved_b),
         Chapter("⤴", R.string.manual_share_t, R.string.manual_share_b),
+        Chapter("▣", R.string.manual_files_t, R.string.manual_files_b),
         Chapter("◎", R.string.manual_stamps_t, R.string.manual_stamps_b),
         Chapter("📷", R.string.manual_camera_t, R.string.manual_camera_b),
         Chapter("👥", R.string.manual_contacts_t, R.string.manual_contacts_b),

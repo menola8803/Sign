@@ -184,6 +184,8 @@ class DocPreviewActivity : BaseActivity() {
         Sheet(this).title(getString(R.string.rename)).view(input)
             .buttons(getString(R.string.cancel), getString(R.string.save), {
                 doc.rename(input.text.toString()); build()
+                // Nytt namn även på filen i Download/Sign
+                lifecycleScope.launch(Dispatchers.IO) { runCatching { PublicFiles.sync(this@DocPreviewActivity, doc) } }
             }).show()
     }
 

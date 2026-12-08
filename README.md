@@ -14,6 +14,7 @@ Android-app som signerar Word-, ODT- och PDF-dokument direkt i telefonen, i samm
 - Senaste signatur och foto sparas. Innan de används frågar appen om de ska användas, eller om du vill ta nya. Datumet på dokumentet är alltid dagens.
 - **Spara som** PDF, Word (.docx), ODT eller en bild per sida (PNG/JPG), ett eller flera format på en gång. PDF till Word/ODT lägger in sidorna som bilder; gamla .doc kan bli en riktig Word-fil med redigerbar text.
 - **Manual** under Inställningar med kapitel och sökning.
+- **Filer i Download**: `Download/Sign/Saved` (signerade), `Download/Sign/Unsigned` (inte klara, flyttas till Saved när alla signerat), `Download/Sign/Signature` (signatur 1–3 som PNG) och `Download/Sign/Demo` (demodokument som följer med appen, `app/src/main/assets/demo/`).
 - **Sparade dokument**: grönt *Sign 1 2* = signaturfält 1 och 2 är signerade, rött *Unsigned/Osignerad* = inget fält är signerat än. Med miniatyr, status (Signerad, 1 av 2 signerade, Inte signerad), filter och stor förhandsvisning. Ofärdiga dokument sparas också.
 - **Dela** till WhatsApp, Gmail, Drive med flera, skicka till en kontakt eller spara i Download.
 - **Stämplar**: S.N.C-loggan i vänstra hörnet (valbar), sigillet för Scandinavian Nexum Consulting AB, Other Seals och egna loggor där bakgrunden tas bort.
@@ -43,7 +44,7 @@ APK installeras ovanpå den förra.
 
 ## Ny version
 
-1. Höj `version.txt` (t.ex. `1.4`).
+1. Höj `version.txt` (t.ex. `1.5`).
 1. Uppdatera manualen i appen (strängarna `manual_*` på svenska och engelska) med det som är nytt.
 2. Lägg en ny post överst i `changelog.json` med vad versionen innebär och innehåller, på svenska och engelska.
 3. Pusha till `main`. Appen visar uppdateringen och texterna på sidan Utveckling.

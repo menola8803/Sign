@@ -98,7 +98,7 @@
     <string name="version">Version</string>
     <string name="version_value">%1$s (build %2$d)</string>
     <string name="update_check">Check for updates</string>
-    <string name="update_auto">Check automatically once a day</string>
+    <string name="update_auto">Check automatically at start and every three hours</string>
     <string name="update_never">Not checked yet.</string>
     <string name="update_last">Last checked %1$s.</string>
     <string name="update_searching">Checking for updates…</string>
@@ -299,7 +299,7 @@ Best regards
     <string name="save_to_downloads">Save to Downloads</string>
     <string name="saved_at">Saved %1$s</string>
     <string name="saved_documents">Saved documents</string>
-    <string name="saved_downloads">Saved in Download</string>
+    <string name="saved_downloads">Saved in Download/Sign/Saved</string>
     <string name="saved_in_library">Saved in Saved documents</string>
     <string name="saved_to_phone_too">Saved in the phone\'s contacts too</string>
     <string name="scan_document">Photograph document</string>
@@ -429,7 +429,7 @@ Best regards
     <string name="manual_search">Search the manual</string>
     <string name="manual_version">Manual for Sign v%1$s</string>
     <string name="manual_start_t">Getting started</string>
-    <string name="manual_start_b">1. Open Settings (the gear at the top right) and draw your signature by tapping the white field under Signature 1. Fill in your name and press Save.\n2. On the home screen, choose Photograph document or Open document.\n3. Tap Signature, then tap where it should go on the page, and sign.\n4. Press Save, choose a format and share the file.</string>
+    <string name="manual_start_b">1. Open Settings (the gear at the top right) and draw your signature by tapping the white field under Signature 1. Fill in your name and press Save.\n2. On the home screen, choose Photograph document or Open document.\n3. Tap Signature, then tap where it should go on the page, and sign.\n4. Press Save, choose a format and share the file.\nNo document at hand? Choose Try with a demo document on the home screen – the demo is also in Download/Sign/Demo.</string>
     <string name="manual_scan_t">Photograph a document</string>
     <string name="manual_scan_b">Photograph document opens a scanner that finds the edges of the paper by itself. You can take several pages, adjust the corners and retake a page. The result becomes a PDF that you can sign right away.</string>
     <string name="manual_open_t">Open a document and formats</string>
@@ -453,7 +453,13 @@ Best regards
     <string name="manual_contacts_t">Contacts</string>
     <string name="manual_contacts_b">Contacts are listed A–Z with search, and quick buttons for email and calls. Swipe to delete (with Undo) or press and hold to select several. With sync turned on, the phone\'s contacts with email or phone are shown, and changes are saved both ways. When deleting you choose Only from Sign or Also from the phone.</string>
     <string name="manual_updates_t">Updates</string>
-    <string name="manual_updates_b">When a new version exists, New updates appears at the bottom of the home screen and a gold dot on the gear. Update in Settings → Updates. What\'s new shows every version; tap a version to read what it contains.</string>
+    <string name="manual_updates_b">Sign checks for a new version every time it starts, and every three hours while it is open. When a new version exists, New updates appears at the bottom of the home screen and a gold dot on the gear. Update in Settings → Updates. What\'s new shows every version; tap a version to read what it contains.</string>
     <string name="manual_language_t">Language</string>
     <string name="manual_language_b">English is the default. Choose Swedish under Settings → Language. The document scanner and the Android file picker follow the phone\'s language.</string>
+    <string name="try_demo">Try with a demo document</string>
+    <string name="choose_for_corner">Choose for the corner</string>
+    <string name="place_in_document">Place in the document</string>
+    <string name="manual_files_t">Files in Download</string>
+    <string name="manual_files_b">Sign also puts your files in the phone\'s Download folder, so you can find them in the Files app:\n• Download/Sign/Saved – signed documents (all signature fields done)\n• Download/Sign/Unsigned – documents that are not finished; they move to Saved when everyone has signed\n• Download/Sign/Signature – signature 1, 2 and 3 as pictures with a transparent background\n• Download/Sign/Demo – demo documents to try with\nIf you delete a document in Sign, its file there is deleted too. After reinstalling the app, older files stay but can no longer be changed by Sign.</string>
+    <string name="close">Close</string>
 </resources>

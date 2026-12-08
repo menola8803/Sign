@@ -144,6 +144,10 @@ class LibDoc(val dir: File) {
 
     fun delete() = dir.deleteRecursively()
 
+    /** Filerna i Download/Sign som hör till dokumentet (MediaStore-adresser). */
+    fun publicUris(): org.json.JSONArray = meta.optJSONArray("public") ?: org.json.JSONArray()
+    fun setPublic(a: org.json.JSONArray) { meta.put("public", a); save() }
+
     /** Byter namn på dokumentet (filnamnet när det delas). */
     fun rename(newName: String) {
         name = newName.trim().ifBlank { name }
@@ -162,6 +166,7 @@ class LibDoc(val dir: File) {
         c.fields = c.fields.onEach { f -> f.sigFile?.let { p -> if (p.startsWith(old)) f.sigFile = dir2.path + p.removePrefix(old) } }
         c.name = newName.trim().ifBlank { name }
         c.meta.put("created", System.currentTimeMillis())
+        c.meta.put("public", org.json.JSONArray()) // kopian får egna filer i Download/Sign
         c.save()
         return c
     }

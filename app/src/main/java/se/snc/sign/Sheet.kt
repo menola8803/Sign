@@ -269,7 +269,9 @@ object ShareSheet {
             .view(TextView(activity).apply {
                 setText(R.string.delete_doc_text); textSize = 13f; setTextColor(ContextCompat.getColor(activity, R.color.muted))
             })
-            .buttons(activity.getString(R.string.cancel), activity.getString(R.string.delete), { doc.delete(); onDeleted() }, danger = true)
+            .buttons(activity.getString(R.string.cancel), activity.getString(R.string.delete), {
+                PublicFiles.removeDoc(activity, doc); doc.delete(); onDeleted()
+            }, danger = true)
             .show()
     }
 
@@ -293,18 +295,10 @@ object ShareSheet {
         s.show()
     }
 
-    /** Sparar filerna i mappen Download (Hämtade filer). */
+    /** Sparar filerna i Download/Sign/Saved. */
     fun saveToDownloads(activity: Activity, doc: LibDoc, p: Pick = pick(doc, doc.outputs.firstOrNull())) {
         val ok = p.files.withIndex().all { (i, f) ->
-            val mime = when (f.extension.lowercase()) { "png" -> "image/png"; "jpg", "jpeg" -> "image/jpeg"; else -> OutFormat.of(f.extension)?.mime ?: p.mime }
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, shareName(doc, f, i, p.files.size))
-                put(MediaStore.Downloads.MIME_TYPE, mime)
-            }
-            runCatching {
-                val uri = activity.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("insert")
-                activity.contentResolver.openOutputStream(uri)?.use { o -> f.inputStream().use { it.copyTo(o) } }
-            }.isSuccess
+            PublicFiles.write(activity, PublicFiles.SAVED, shareName(doc, f, i, p.files.size), f) != null
         }
         Toast.makeText(activity, if (ok) R.string.saved_downloads else R.string.export_failed, Toast.LENGTH_LONG).show()
     }

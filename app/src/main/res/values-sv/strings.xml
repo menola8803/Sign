@@ -92,7 +92,7 @@
     <string name="version">Version</string>
     <string name="version_value">%1$s (bygge %2$d)</string>
     <string name="update_check">Sök efter uppdatering</string>
-    <string name="update_auto">Sök automatiskt en gång per dygn</string>
+    <string name="update_auto">Sök automatiskt vid start och var tredje timme</string>
     <string name="update_never">Inte kontrollerat än.</string>
     <string name="update_last">Senast kontrollerat %1$s.</string>
     <string name="update_searching">Söker efter uppdatering…</string>
@@ -290,7 +290,7 @@ Vänliga hälsningar
     <string name="save_to_downloads">Spara i Download</string>
     <string name="saved_at">Sparad %1$s</string>
     <string name="saved_documents">Sparade dokument</string>
-    <string name="saved_downloads">Sparad i Download</string>
+    <string name="saved_downloads">Sparad i Download/Sign/Saved</string>
     <string name="saved_in_library">Sparad i Sparade dokument</string>
     <string name="saved_to_phone_too">Sparas även i telefonens kontakter</string>
     <string name="scan_document">Fota dokument</string>
@@ -420,7 +420,7 @@ Vänliga hälsningar
     <string name="manual_search">Sök i manualen</string>
     <string name="manual_version">Manual för Sign v%1$s</string>
     <string name="manual_start_t">Kom igång</string>
-    <string name="manual_start_b">1. Öppna Inställningar (kugghjulet uppe till höger) och rita din signatur genom att trycka på det vita fältet under Signatur 1. Fyll i ditt namn och tryck Spara.\n2. Välj Fota dokument eller Öppna dokument på startsidan.\n3. Tryck på Signatur och sedan där på sidan den ska stå, och signera.\n4. Tryck Spara, välj format och dela filen.</string>
+    <string name="manual_start_b">1. Öppna Inställningar (kugghjulet uppe till höger) och rita din signatur genom att trycka på det vita fältet under Signatur 1. Fyll i ditt namn och tryck Spara.\n2. Välj Fota dokument eller Öppna dokument på startsidan.\n3. Tryck på Signatur och sedan där på sidan den ska stå, och signera.\n4. Tryck Spara, välj format och dela filen.\nInget dokument till hands? Välj Prova med ett demodokument på startsidan – demot finns också i Download/Sign/Demo.</string>
     <string name="manual_scan_t">Fota dokument</string>
     <string name="manual_scan_b">Fota dokument öppnar en skanner som själv hittar papperets kanter. Du kan ta flera sidor, justera hörnen och ta om en sida. Resultatet blir en PDF som du kan signera direkt.</string>
     <string name="manual_open_t">Öppna dokument och format</string>
@@ -444,7 +444,13 @@ Vänliga hälsningar
     <string name="manual_contacts_t">Kontakter</string>
     <string name="manual_contacts_b">Kontakterna visas A–Ö med sök och snabbknappar för e-post och samtal. Svep för att ta bort (med Ångra) eller håll inne för att välja flera. Med synk påslagen visas telefonens kontakter med e-post eller telefon, och ändringar sparas åt båda hållen. När du tar bort väljer du Bara från Sign eller Även från telefonen.</string>
     <string name="manual_updates_t">Uppdateringar</string>
-    <string name="manual_updates_b">När en ny version finns syns Nya uppdateringar längst ner på startsidan och en guldprick på kugghjulet. Uppdatera i Inställningar → Uppdateringar. Vad är nytt visar alla versioner; tryck på en version för att läsa vad den innehåller.</string>
+    <string name="manual_updates_b">Sign söker efter en ny version varje gång appen startar, och var tredje timme när den står öppen. När en ny version finns syns Nya uppdateringar längst ner på startsidan och en guldprick på kugghjulet. Uppdatera i Inställningar → Uppdateringar. Vad är nytt visar alla versioner; tryck på en version för att läsa vad den innehåller.</string>
     <string name="manual_language_t">Språk</string>
     <string name="manual_language_b">Engelska är standard. Välj svenska under Inställningar → Språk. Dokumentskannern och Androids filväljare följer telefonens språk.</string>
+    <string name="try_demo">Prova med ett demodokument</string>
+    <string name="choose_for_corner">Välj för hörnet</string>
+    <string name="place_in_document">Placera i dokumentet</string>
+    <string name="manual_files_t">Filer i Download</string>
+    <string name="manual_files_b">Sign lägger också dina filer i telefonens mapp Download, så att du hittar dem i Filer-appen:\n• Download/Sign/Saved – signerade dokument (alla signaturfält klara)\n• Download/Sign/Unsigned – dokument som inte är klara; de flyttas till Saved när alla har signerat\n• Download/Sign/Signature – signatur 1, 2 och 3 som bilder med genomskinlig bakgrund\n• Download/Sign/Demo – demodokument att prova med\nTar du bort ett dokument i Sign tas filen där också bort. Efter en ominstallation finns äldre filer kvar men kan inte längre ändras av Sign.</string>
+    <string name="close">Stäng</string>
 </resources>

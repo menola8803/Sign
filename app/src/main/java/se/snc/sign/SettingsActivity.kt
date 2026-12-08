@@ -361,6 +361,13 @@ class SettingsActivity : BaseActivity() {
             val isSel = s.id == selected
             row.isSelected = isSel
             row.findViewById<ImageView>(R.id.stampImage).setImageBitmap(Store.stampBitmap(c, s.id))
+            // Tryck på bilden: stor förhandsvisning
+            row.findViewById<ImageView>(R.id.stampImage).setOnClickListener {
+                StampPreview.show(this, s, getString(R.string.choose_for_corner)) {
+                    Prefs.setCornerStamp(c, s.id); Prefs.setAutoSeal(c, true); renderStamps()
+                    Toast.makeText(c, tr(R.string.stamp_chosen, s.name), Toast.LENGTH_SHORT).show()
+                }
+            }
             row.findViewById<TextView>(R.id.stampName).text = s.name
             row.findViewById<TextView>(R.id.stampKind).setText(if (s.other) R.string.other_seal_kind else R.string.stamp_builtin)
             row.findViewById<TextView>(R.id.stampState).apply {

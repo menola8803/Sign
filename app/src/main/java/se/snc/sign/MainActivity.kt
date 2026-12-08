@@ -47,6 +47,8 @@ class MainActivity : BaseActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         Profile.migrate(this)
+        // Demodokumenten läggs i Download/Sign/Demo första gången
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { PublicFiles.installDemo(this@MainActivity) } }
         val c = this
         val d = resources.displayMetrics.density
         fun dp(v: Int) = (v * d).toInt()
@@ -131,7 +133,8 @@ class MainActivity : BaseActivity() {
                 FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
             )
         }
-        autoCheckForUpdate()
+        // Vid varje start (kallstart) söks en ny version
+        autoCheckForUpdate(force = savedInstanceState == null)
     }
 
     override fun onResume() {
@@ -140,6 +143,8 @@ class MainActivity : BaseActivity() {
         contactsSub.text = if (n == 0) getString(R.string.contacts_sub) else tr(R.string.contacts_count, n)
         showUpdate()
         renderRecent()
+        // Står appen öppen: sök igen när det gått mer än tre timmar sedan senaste kollen
+        autoCheckForUpdate(force = false)
     }
 
     private fun renderRecent() {
@@ -148,7 +153,11 @@ class MainActivity : BaseActivity() {
         val docs = LibDoc.all(this)
         savedTitle.text = (getString(R.string.saved_documents) + if (docs.isNotEmpty()) " (${docs.size})" else "").uppercase(Lang.locale(this))
         if (docs.isEmpty()) {
-            recent.addView(Kit.text(this, getString(R.string.no_saved_docs), 13f, R.color.dim))
+            // Inga dokument än: prova med demodokumentet
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            box.addView(Kit.text(this, getString(R.string.no_saved_docs), 13f, R.color.dim))
+            box.addView(Kit.button(this, "▶  " + getString(R.string.try_demo)) { openDemo() }, Kit.lp(this, top = 8))
+            recent.addView(box, LinearLayout.LayoutParams((resources.displayMetrics.widthPixels - 32 * d).toInt(), -2))
             return
         }
         docs.take(6).forEachIndexed { i, doc ->
@@ -156,6 +165,12 @@ class MainActivity : BaseActivity() {
                 startActivity(Intent(this, DocPreviewActivity::class.java).putExtra(DocumentActivity.EXTRA_LIB_ID, doc.id))
             }, LinearLayout.LayoutParams((132 * d).toInt(), -2).apply { if (i > 0) marginStart = (10 * d).toInt() })
         }
+    }
+
+    /** Öppnar demodokumentet (PDF) som följer med appen. */
+    private fun openDemo() {
+        val f = runCatching { PublicFiles.demoFile(this, PublicFiles.DEMO_FILES[0]) }.getOrNull() ?: return
+        startActivity(Intent(this, DocumentActivity::class.java).setData(android.net.Uri.fromFile(f)))
     }
 
     private fun action(icon: String, title: String, sub: String, primary: Boolean, onClick: () -> Unit): View {
@@ -201,12 +216,21 @@ class MainActivity : BaseActivity() {
         } else if (!newer) updateLine.visibility = View.GONE
     }
 
-    /** Söker efter ny version högst en gång per dygn, om det är påslaget i inställningarna. */
-    private fun autoCheckForUpdate() {
-        if (!Prefs.autoUpdate(this)) return
-        if (System.currentTimeMillis() - Prefs.lastUpdateCheck(this) < 24 * 3_600_000L) return
+    private var checking = false
+
+    /** Söker efter ny version: vid varje start, och annars högst var tredje timme. Tyst vid nätfel. */
+    private fun autoCheckForUpdate(force: Boolean) {
+        if (!Prefs.autoUpdate(this) || checking) return
+        if (!force && System.currentTimeMillis() - Prefs.lastUpdateCheck(this) < 3 * 3_600_000L) return
+        checking = true
         lifecycleScope.launch {
-            val latest = try { UpdateChecker.latest(this@MainActivity) } catch (e: Exception) { return@launch }
+            try { check() } finally { checking = false }
+        }
+    }
+
+    private suspend fun check() {
+        run {
+            val latest = try { UpdateChecker.latest(this@MainActivity) } catch (e: Exception) { return }
             Prefs.setLastUpdateCheck(this@MainActivity, System.currentTimeMillis())
             Prefs.setKnownLatest(this@MainActivity, latest.build, latest.versionName, latest.apkUrl)
             showUpdate()

@@ -217,6 +217,8 @@ class DocumentActivity : BaseActivity(), PageView.Host {
                     }
                 }
                 val d = withContext(Dispatchers.IO) { LibDoc.create(this@DocumentActivity, tmp, name, format) }
+                // Ej klart än: kopia i Download/Sign/Unsigned
+                withContext(Dispatchers.IO) { runCatching { PublicFiles.sync(this@DocumentActivity, d) } }
                 doc = d
                 renderPages(d)
                 addCornerStamp(d)
@@ -330,7 +332,7 @@ class DocumentActivity : BaseActivity(), PageView.Host {
 
     private fun fail(msg: Int) {
         Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
-        doc?.let { d -> if (d.signTotal == 0 && fields.none { it.type != Field.Type.STAMP }) d.delete() }
+        doc?.let { d -> if (d.signTotal == 0 && fields.none { it.type != Field.Type.STAMP }) { PublicFiles.removeDoc(this, d); d.delete() } }
         doc = null
         finish()
     }
@@ -653,6 +655,9 @@ class DocumentActivity : BaseActivity(), PageView.Host {
         for (st in stamps) {
             val row = layoutInflater.inflate(R.layout.item_stamp, s.body, false)
             row.findViewById<ImageView>(R.id.stampImage).setImageBitmap(Store.stampBitmap(this, st.id))
+            row.findViewById<ImageView>(R.id.stampImage).setOnClickListener {
+                StampPreview.show(this, st, getString(R.string.place_in_document)) { s.dialog.dismiss(); setPlacing(Field.Type.STAMP, st.id) }
+            }
             row.findViewById<TextView>(R.id.stampName).text = st.name
             row.findViewById<TextView>(R.id.stampKind).setText(if (st.other) R.string.other_seal_kind else R.string.stamp_builtin)
             row.findViewById<View>(R.id.stampState).visibility = View.GONE
@@ -850,6 +855,8 @@ class DocumentActivity : BaseActivity(), PageView.Host {
                         }
                     }
                     d.makeThumb(ctx, cache.get(0))
+                    // Klart: Download/Sign/Saved, annars Download/Sign/Unsigned
+                    runCatching { PublicFiles.sync(ctx, d) }
                 }
                 Toast.makeText(ctx, tr(R.string.saved_as_name, d.name), Toast.LENGTH_SHORT).show()
                 ShareSheet.show(ctx, d)

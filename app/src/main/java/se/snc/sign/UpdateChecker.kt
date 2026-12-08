@@ -119,17 +119,19 @@ object UpdateChecker {
         }.sortedWith { a, b -> compareVersions(b.version, a.version) }
     }
 
-    /** De senaste ändringarna i repot, en rad per commit (första raden i meddelandet). */
-    suspend fun recentChanges(ctx: Context, count: Int = 8): List<Change> = withContext(Dispatchers.IO) {
-        val arr = JSONArray(get(ctx, "$API/commits?per_page=$count"))
-        val fmt = java.time.format.DateTimeFormatter.ofPattern("d MMM", Lang.locale(ctx)).withZone(java.time.ZoneId.systemDefault())
-        (0 until arr.length()).map { i ->
-            val commit = arr.getJSONObject(i).getJSONObject("commit")
-            val date = runCatching {
-                fmt.format(java.time.Instant.parse(commit.getJSONObject("author").getString("date")))
-            }.getOrDefault("")
-            Change(date, commit.optString("message").lineSequence().firstOrNull().orEmpty().trim())
+    /**
+     * De senaste ändringarna, hämtade ur versionshistoriken (changelog.json) på det språk som är valt.
+     * Rubriken är versionen, texten är märket (Nytt/Förbättrat/Rättat) och ändringen.
+     */
+    suspend fun recentChanges(ctx: Context, count: Int = 8): List<Change> {
+        val entries = changelog(ctx)
+        val out = ArrayList<Change>()
+        for (e in entries) for ((type, text) in e.changes) {
+            if (out.size >= count) return out
+            val badge = ctx.getString(when (type) { "improved" -> R.string.type_improved; "fixed" -> R.string.type_fixed; else -> R.string.type_new })
+            out += Change("v${e.version}", "$badge: $text")
         }
+        return out
     }
 
     fun compareVersions(a: String, b: String): Int {

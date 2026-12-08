@@ -4,6 +4,62 @@
   "note": "Versionshistorik på svenska och engelska. Appen och webbversionen läser den här filen. Lägg nya versioner överst och höj version.txt.",
   "releases": [
     {
+      "version": "1.5",
+      "date": "2026-12-08",
+      "title": {
+        "sv": "Filer i Download/Sign, demodokument och stor stämpelvisning",
+        "en": "Files in Download/Sign, demo documents and large stamp preview"
+      },
+      "summary": {
+        "sv": "Dokument och signaturer läggs nu också i telefonens Download-mapp: Sign/Saved för signerade, Sign/Unsigned för de som inte är klara, Sign/Signature för signaturerna och Sign/Demo med demodokument att prova med. Tryck på en stämpel för att se den stort. Appen söker efter uppdateringar vid varje start.",
+        "en": "Documents and signatures are now also placed in the phone's Download folder: Sign/Saved for signed ones, Sign/Unsigned for unfinished ones, Sign/Signature for the signatures and Sign/Demo with demo documents to try. Tap a stamp to see it large. The app checks for updates at every start."
+      },
+      "changes": [
+        {
+          "type": "new",
+          "text": {
+            "sv": "Signerade dokument sparas i Download/Sign/Saved och dokument som inte är klara i Download/Sign/Unsigned. De flyttas till Saved när alla har signerat.",
+            "en": "Signed documents are saved in Download/Sign/Saved and unfinished ones in Download/Sign/Unsigned. They move to Saved when everyone has signed."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
+            "sv": "Signatur 1, 2 och 3 sparas som bilder i Download/Sign/Signature.",
+            "en": "Signatures 1, 2 and 3 are saved as pictures in Download/Sign/Signature."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
+            "sv": "Demodokument (PDF och Word) i Download/Sign/Demo och knappen Prova med ett demodokument på startsidan.",
+            "en": "Demo documents (PDF and Word) in Download/Sign/Demo and a Try with a demo document button on the home screen."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
+            "sv": "Tryck på en stämpels bild för att se den stort på vitt papper, mörkt eller rutmönster.",
+            "en": "Tap a stamp's picture to see it large on white paper, dark or checkered."
+          }
+        },
+        {
+          "type": "improved",
+          "text": {
+            "sv": "Appen söker efter ny version vid varje start och var tredje timme.",
+            "en": "The app checks for a new version at every start and every three hours."
+          }
+        },
+        {
+          "type": "fixed",
+          "text": {
+            "sv": "Senaste ändringar visas på det språk som är valt.",
+            "en": "Latest changes are shown in the chosen language."
+          }
+        }
+      ]
+    },
+    {
       "version": "1.4",
       "date": "2026-11-06",
       "title": {
